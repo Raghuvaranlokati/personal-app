@@ -1,18 +1,18 @@
-import { Link } from 'expo-router';
+import { Link, useRouter } from 'expo-router'; // Add useRouter import
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import React, { useState } from 'react';
 import {
-    ActivityIndicator,
-    Alert,
-    Image,
-    KeyboardAvoidingView,
-    Platform,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  Alert,
+  Image,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 import { auth } from '../../lib/firebase';
 
@@ -20,6 +20,7 @@ export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const router = useRouter(); // Add router
 
   const handleLogin = async () => {
     if (!email || !password) {
@@ -36,7 +37,8 @@ export default function Login() {
     try {
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       console.log('User logged in:', userCredential.user.email);
-      // The auth state listener in _layout.tsx will handle navigation
+      // Redirect to home after successful login
+      router.replace('/home');
     } catch (error: any) {
       console.error('Login error:', error);
       let errorMessage = 'Failed to login. Please try again.';
@@ -70,6 +72,7 @@ export default function Login() {
     }
   };
 
+  // Rest of the component remains the same...
   return (
     <KeyboardAvoidingView
       style={styles.container}
@@ -155,6 +158,7 @@ export default function Login() {
   );
 }
 
+// Styles remain exactly the same...
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -179,12 +183,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 24,
-    // Removed background and border since your PNG has transparent background
   },
   logo: {
     width: '100%',
     height: '100%',
-    // No tint color since we want to use the original PNG colors
   },
   title: {
     fontSize: 36,
