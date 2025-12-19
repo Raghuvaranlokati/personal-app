@@ -14,7 +14,7 @@ export default function HomeScreen() {
         <View style={styles.buttonsContainer}>
           <TouchableOpacity 
             style={[styles.button, styles.mapButton]}
-            onPress={() => router.push('/map')}
+            onPress={() => router.push('/mapscreen')}
           >
             <Text style={styles.buttonIcon}>🗺️</Text>
             <Text style={styles.buttonText}>Map</Text>
@@ -26,6 +26,14 @@ export default function HomeScreen() {
           >
             <Text style={styles.buttonIcon}>🏥</Text>
             <Text style={styles.buttonText}>Health</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity 
+            style={[styles.button, styles.financeButton]}
+            onPress={() => router.push('/finances')}
+          >
+            <Text style={styles.buttonIcon}>💰</Text>
+            <Text style={styles.buttonText}>Finance</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -72,6 +80,10 @@ const styles = StyleSheet.create({
     borderColor: '#262626',
   },
   healthButton: {
+    backgroundColor: '#1a1a1a',
+    borderColor: '#262626',
+  },
+  financeButton: {
     backgroundColor: '#1a1a1a',
     borderColor: '#262626',
   },

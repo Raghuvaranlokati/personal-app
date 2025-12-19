@@ -5,12 +5,14 @@ export default function RootLayout() {
   return (
     <>
       <StatusBar style="light" />
-      <Stack screenOptions={{ 
-        headerShown: false, // Hide header for all screens
-        contentStyle: {
-          backgroundColor: '#0a0a0a', // Dark background for all screens
-        }
-      }}>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: {
+            backgroundColor: '#0a0a0a',
+          },
+        }}
+      >
         <Stack.Screen name="index" />
         <Stack.Screen name="medical" />
         <Stack.Screen name="bmi-calculator" />
@@ -22,6 +24,9 @@ export default function RootLayout() {
         <Stack.Screen name="supplements" />
         <Stack.Screen name="goals" />
         <Stack.Screen name="mapscreen" />
+        <Stack.Screen name="finances" />
+        <Stack.Screen name="forgotscreen" />
+        <Stack.Screen name="loginscreen" />
       </Stack>
     </>
   );

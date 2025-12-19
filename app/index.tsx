@@ -1,13 +1,14 @@
 import { useRouter } from 'expo-router';
 import { useEffect } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
+import "../assets/images/icon1.png";
 
 export default function SplashScreen() {
   const router = useRouter();
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      router.replace('/auth/login');
+      router.replace('/loginscreen');
     }, 3000);
 
     return () => clearTimeout(timer);
@@ -17,7 +18,7 @@ export default function SplashScreen() {
     <View style={styles.container}>
       <View style={styles.logoContainer}>
         <Image 
-          source={require('../assets/images/icon.png')} 
+          source={require('../assets/images/icon1.png')} 
           style={styles.logo}
           resizeMode="contain"
         />

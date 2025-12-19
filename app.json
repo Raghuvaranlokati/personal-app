@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Maps App",
-    "slug": "maps-app",
+    "name": "raghuvaran",
+    "slug": "raghuvaran",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -16,9 +16,12 @@
     "android": {
       "permissions": [
         "ACCESS_FINE_LOCATION",
-        "ACCESS_COARSE_LOCATION"
+        "ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
       ],
-      "backgroundColor": "#0a0a0a"
+      "backgroundColor": "#0a0a0a",
+      "package": "com.lokatiraghu.mapsapp"
     },
     "plugins": [
       [
@@ -28,6 +31,12 @@
         }
       ]
     ],
-    "newArchEnabled": true
+    "newArchEnabled": true,
+    "extra": {
+      "eas": {
+        "projectId": "de98d511-b69e-445e-b10d-bd601851f11e"
+      }
+    },
+    "owner": "lokatiraghu"
   }
 }
