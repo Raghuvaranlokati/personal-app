@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useEffect } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
-import "../assets/images/icon1.png";
+import "../assets/images/raghu.png";
 
 export default function SplashScreen() {
   const router = useRouter();
@@ -18,7 +18,7 @@ export default function SplashScreen() {
     <View style={styles.container}>
       <View style={styles.logoContainer}>
         <Image 
-          source={require('../assets/images/icon1.png')} 
+          source={require('../assets/images/raghu.png')} 
           style={styles.logo}
           resizeMode="contain"
         />
